@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coyuntura Ecuador · Semana del 7 de junio 2026 · Despacho Asambleísta Juan Andrés González Alvear</title>
+  <meta name="description" content="Informe de coyuntura económica y política de Ecuador. Semana del 7 de junio 2026. Despacho Asambleísta Juan Andrés González Alvear."/>
+  <meta property="og:title" content="Coyuntura Ecuador · 7 junio 2026"/>
+  <meta property="og:description" content="Caso Progen, Superministerios, Narcobanano, Triple A, Bonos electorales y más. Despacho Asambleísta Juan Andrés González Alvear."/>
+  <meta property="og:type" content="article"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --surface2: #1a1e29;
+      --border: #252a38;
+      --accent: #c8a84b;
+      --accent2: #e05a4b;
+      --accent3: #4b8ec8;
+      --text: #e8e4dc;
+      --text-muted: #8a8a9a;
+      --text-dim: #5a5a6a;
+      --green: #4bc87a;
+      --red: #e05a4b;
+      --sidebar-w: 260px;
+      --ticker-h: 40px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--ticker-h);
+      background: var(--accent);
+      z-index: 1000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-label {
+      flex-shrink: 0;
+      background: #0d0f14;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      padding: 0 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      border-right: 2px solid #0d0f14;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: flex;
+      animation: ticker 55s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-track span {
+      color: #0d0f14;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 0 28px;
+    }
+    .ticker-track span::after {
+      content: '·';
+      margin-left: 28px;
+      opacity: .5;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      margin-top: var(--ticker-h);
+      min-height: calc(100vh - var(--ticker-h));
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: var(--ticker-h);
+      left: 0;
+      width: var(--sidebar-w);
+      height: calc(100vh - var(--ticker-h));
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 900;
+      padding: 0 0 40px;
+      display: flex;
+      flex-direction: column;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .sidebar-header {
+      padding: 22px 18px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-header .date-pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #0d0f14;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      padding: 3px 9px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+    .sidebar-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .sidebar-header p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .sidebar-nav { flex: 1; padding: 12px 0; }
+    .nav-section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: .15em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      padding: 12px 18px 5px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all .18s;
+      line-height: 1.3;
+      font-family: 'Source Serif 4', serif;
+    }
+    .nav-item:hover, .nav-item.active {
+      color: var(--text);
+      border-left-color: var(--accent);
+      background: rgba(200,168,75,.07);
+    }
+    .nav-item .nav-icon {
+      font-size: 14px;
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+    }
+    .nav-item.danger:hover, .nav-item.danger.active { border-left-color: var(--accent2); }
+    .nav-item.info:hover, .nav-item.info.active { border-left-color: var(--accent3); }
+
+    .sidebar-cta {
+      margin: 16px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      background: #25d366;
+      color: #fff;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity .18s;
+    }
+    .btn-wa:hover { opacity: .85; }
+    .btn-pdf {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s;
+    }
+    .btn-pdf:hover { background: var(--accent); color: #0d0f14; }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      position: fixed;
+      top: calc(var(--ticker-h) + 10px);
+      left: 12px;
+      z-index: 950;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 36px; height: 36px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+    }
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .2s;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.65);
+      z-index: 850;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 52px 48px 44px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #13161e 0%, #0d0f14 60%, #111520 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(200,168,75,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .pill-gold { background: rgba(200,168,75,.15); color: var(--accent); border: 1px solid rgba(200,168,75,.3); }
+    .pill-red  { background: rgba(224,90,75,.15); color: var(--accent2); border: 1px solid rgba(224,90,75,.3); }
+    .pill-blue { background: rgba(75,142,200,.15); color: var(--accent3); border: 1px solid rgba(75,142,200,.3); }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 760px;
+    }
+    .kpi {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .kpi-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .kpi-val.red { color: var(--accent2); }
+    .kpi-val.blue { color: var(--accent3); }
+    .kpi-val.green { color: var(--green); }
+    .kpi-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.3;
+    }
+
+    /* ── CONTENT AREA ── */
+    .content { padding: 0 48px 80px; max-width: 900px; }
+
+    /* ── SECTION ── */
+    .section {
+      padding-top: 64px;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+    .section:first-of-type { border-top: none; margin-top: 0; padding-top: 48px; }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+    .section-title-wrap {}
+    .section-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: .15em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .section h2 em { font-style: italic; color: var(--accent); }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title .icon { font-size: 18px; }
+
+    .points { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .points li {
+      padding-left: 20px;
+      position: relative;
+      font-size: 15px;
+      color: #c8c4be;
+      line-height: 1.55;
+    }
+    .points li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 13px;
+    }
+    .points li strong { color: var(--text); }
+
+    /* ── DATA ROW ── */
+    .data-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      gap: 12px;
+    }
+    .data-row:last-child { border-bottom: none; }
+    .data-label { font-size: 13px; color: var(--text-muted); flex: 1; }
+    .data-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .data-val.red { color: var(--accent2); }
+    .data-val.green { color: var(--green); }
+    .data-val.blue { color: var(--accent3); }
+
+    /* ── ALERT BOX ── */
+    .alert {
+      border-left: 3px solid var(--accent2);
+      background: rgba(224,90,75,.06);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #c8c4be;
+      line-height: 1.6;
+    }
+    .alert strong { color: var(--accent2); }
+    .alert.blue { border-left-color: var(--accent3); background: rgba(75,142,200,.06); }
+    .alert.blue strong { color: var(--accent3); }
+    .alert.gold { border-left-color: var(--accent); background: rgba(200,168,75,.06); }
+    .alert.gold strong { color: var(--accent); }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -20px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+    .tl-item.red::before { background: var(--accent2); }
+    .tl-item.blue::before { background: var(--accent3); }
+    .tl-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+    .tl-text { font-size: 14px; color: #c8c4be; line-height: 1.5; }
+    .tl-text strong { color: var(--text); }
+
+    /* ── NAMES GRID ── */
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .name-chip {
+      background: rgba(224,90,75,.08);
+      border: 1px solid rgba(224,90,75,.2);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .name-chip small {
+      display: block;
+      font-size: 10px;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 2px;
+    }
+
+    /* ── BAR ── */
+    .bar-wrap { margin: 8px 0; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--surface2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+    .bar-fill.red { background: var(--accent2); }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.blue { background: var(--accent3); }
+
+    /* ── QUOTE ── */
+    .blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 12px 20px;
+      margin: 20px 0;
+      background: rgba(200,168,75,.04);
+      border-radius: 0 6px 6px 0;
+    }
+    .blockquote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .blockquote cite {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 8px;
+      font-style: normal;
+    }
+
+    /* ── SOURCE ── */
+    .source {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 8px;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 1px;
+    }
+    .source:hover { color: var(--accent); }
+
+    /* ── GRID 2 ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media(max-width:680px){ .grid-2 { grid-template-columns: 1fr; } }
+
+    /* ── SHARE BAR ── */
+    .share-section {
+      margin-top: 60px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .share-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .share-section p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .share-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-share-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: #25d366;
+      color: #fff;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity .18s;
+    }
+    .btn-share-wa:hover { opacity: .85; }
+    .btn-share-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .18s;
+    }
+    .btn-share-pdf:hover { background: var(--accent); color: #0d0f14; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 48px;
+      margin-left: var(--sidebar-w);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 900px;
+    }
+    .footer-credits { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+    .footer-credits strong { color: var(--accent); }
+    .footer-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .sidebar { transform: translateX(-100%); transition: transform .25s; }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .hamburger { display: flex; }
+      .main { margin-left: 0; }
+      footer { margin-left: 0; }
+      .hero { padding: 52px 20px 36px; }
+      .content { padding: 0 20px 60px; }
+      footer { padding: 24px 20px; }
+    }
+    @media(max-width:560px){
+      .hero-kpis { grid-template-columns: repeat(2,1fr); }
+      .names-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── PRINT / PDF ── */
+    @media print {
+      .ticker-wrap, .hamburger, .sidebar-overlay, .sidebar-cta,
+      .share-section, .btn-wa, .btn-pdf { display: none !important; }
+      body { background: #fff; color: #111; font-size: 13px; }
+      .sidebar { display: none; }
+      .main, footer { margin-left: 0; }
+      .hero { background: #fff; border-bottom: 2px solid #111; }
+      .hero h1 { color: #111; font-size: 28px; }
+      .hero h1 em { color: #8a6a00; }
+      .kpi { border: 1px solid #ccc; }
+      .kpi-val { color: #8a6a00; }
+      .card { border: 1px solid #ddd; break-inside: avoid; }
+      .section { break-inside: avoid; }
+      .alert { border-left: 3px solid #c00; background: #fff8f8; }
+      .blockquote { border-left: 3px solid #8a6a00; background: #fffdf0; }
+      footer { background: #fff; border-top: 2px solid #111; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-label="Datos destacados">
+  <div class="ticker-label">🇪🇨 COYUNTURA</div>
+  <div class="ticker-track" id="ticker">
+    <span>9.281 homicidios en 2025 — récord histórico</span>
+    <span>54,6% de afirmaciones de Noboa: falsas o imprecisas — Lupa Media</span>
+    <span>ADN bloquea juicio político Progen · 6 abstenciones · 6 jun 2026</span>
+    <span>3 superministerios creados · fusión de 7 carteras · 4 jun 2026</span>
+    <span>13 ton. cocaína en banano ecuatoriano incautadas en Algeciras (oct-2024)</span>
+    <span>Bonos electorales USD 518M habrían aportado hasta 5,3 pp a Noboa en balotaje</span>
+    <span>Caso Triple A: defensa acusa error de empresa procesada · 7 jun 2026</span>
+    <span>56,3% empleo informal en Ecuador · mar-2026</span>
+    <span>$91.900M deuda pública · 71,2% del PIB</span>
+    <span>Perú: balotaje Keiko Fujimori vs. Roberto Sánchez · 7 jun 2026</span>
+    <span>9.281 homicidios en 2025 — récord histórico</span>
+    <span>54,6% de afirmaciones de Noboa: falsas o imprecisas — Lupa Media</span>
+    <span>ADN bloquea juicio político Progen · 6 abstenciones · 6 jun 2026</span>
+    <span>3 superministerios creados · fusión de 7 carteras · 4 jun 2026</span>
+    <span>13 ton. cocaína en banano ecuatoriano incautadas en Algeciras (oct-2024)</span>
+    <span>Bonos electorales USD 518M habrían aportado hasta 5,3 pp a Noboa en balotaje</span>
+    <span>Caso Triple A: defensa acusa error de empresa procesada · 7 jun 2026</span>
+    <span>56,3% empleo informal en Ecuador · mar-2026</span>
+    <span>$91.900M deuda pública · 71,2% del PIB</span>
+    <span>Perú: balotaje Keiko Fujimori vs. Roberto Sánchez · 7 jun 2026</span>
+  </div>
+</div>
+
+<!-- HAMBURGER -->
+<button class="hamburger" id="hamburger" aria-label="Abrir menú">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-overlay" id="overlay"></div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="date-pill">7 JUN 2026</div>
+      <h2>Coyuntura Ecuador</h2>
+      <p>Despacho · Asambleísta</p>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Índice Temático</div>
+
+      <a class="nav-item" href="#indicadores">
+        <span class="nav-icon">📊</span>Ecuador en Cifras
+      </a>
+      <a class="nav-item danger" href="#progen">
+        <span class="nav-icon">⚡</span>Caso Progen
+      </a>
+      <a class="nav-item danger" href="#triple-a">
+        <span class="nav-icon">⚖️</span>Caso Triple A
+      </a>
+      <a class="nav-item" href="#superministerios">
+        <span class="nav-icon">🏛️</span>Superministerios
+      </a>
+      <a class="nav-item" href="#seguridad">
+        <span class="nav-icon">🔒</span>Crisis de Seguridad
+      </a>
+      <a class="nav-item danger" href="#narco-banano">
+        <span class="nav-icon">🍌</span>Narco-Banano
+      </a>
+      <a class="nav-item" href="#bonos">
+        <span class="nav-icon">🗳️</span>Bonos Electorales
+      </a>
+      <a class="nav-item info" href="#peru">
+        <span class="nav-icon">🌎</span>Perú: Balotaje
+      </a>
+      <a class="nav-item" href="#corrupcion">
+        <span class="nav-icon">📋</span>Mapa de Corrupción
+      </a>
+      <a class="nav-item" href="#balance">
+        <span class="nav-icon">🔍</span>Balance Final
+      </a>
+
+      <div class="nav-section-label" style="margin-top:8px;">Compartir</div>
+      <div class="sidebar-cta">
+        <a class="btn-wa" href="https://wa.me/?text=Informe%20Coyuntura%20Ecuador%20-%207%20jun%202026.%20Despacho%20Asamble%C3%ADsta%20Juan%20Andr%C3%A9s%20Gonz%C3%A1lez%20Alvear." target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.532 5.855L0 24l6.335-1.524A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.83 9.83 0 01-5.028-1.38l-.36-.214-3.748.902.936-3.642-.234-.375A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+          WhatsApp
+        </a>
+        <button class="btn-pdf" onclick="window.print()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Exportar PDF
+        </button>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <div class="hero-eyebrow">
+        <span class="pill pill-gold">🇪🇨 Ecuador</span>
+        <span class="pill pill-red">Coyuntura Semanal</span>
+        <span class="pill pill-blue">7 Junio 2026</span>
+      </div>
+      <h1>Informe de <em>Coyuntura</em><br/>Política y Económica</h1>
+      <p class="hero-sub">Análisis de los hechos más relevantes de la semana. Política, corrupción, seguridad y economía en Ecuador y la región.</p>
+      <div class="hero-kpis">
+        <div class="kpi"><div class="kpi-val red">9.281</div><div class="kpi-label">Homicidios 2025 · Récord absoluto</div></div>
+        <div class="kpi"><div class="kpi-val red">54,6%</div><div class="kpi-label">Afirmaciones falsas de Noboa</div></div>
+        <div class="kpi"><div class="kpi-val">56,3%</div><div class="kpi-label">Empleo informal · Mar-2026</div></div>
+        <div class="kpi"><div class="kpi-val red">$91,9B</div><div class="kpi-label">Deuda pública · 71,2% PIB</div></div>
+        <div class="kpi"><div class="kpi-val blue">USD 518M</div><div class="kpi-label">Bonos electorales · Dec. 578/583/587</div></div>
+        <div class="kpi"><div class="kpi-val red">6</div><div class="kpi-label">Abstenciones ADN · Blindan Progen</div></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- 1. INDICADORES -->
+      <section class="section" id="indicadores">
+        <div class="section-header">
+          <div class="section-num">01</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Panorama General</div>
+            <h2>Ecuador en <em>Cifras</em></h2>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">📊</span> Indicadores Clave · Noviembre 2023 – Abril 2026</div>
+          <div class="data-row"><span class="data-label">Homicidios 2025 (vs 2014: +608%)</span><span class="data-val red">9.281</span></div>
+          <div class="data-row"><span class="data-label">Ciudades entre las 50 más violentas del mundo</span><span class="data-val red">6</span></div>
+          <div class="data-row"><span class="data-label">Empleo informal (mar-2026)</span><span class="data-val red">56,3%</span></div>
+          <div class="data-row"><span class="data-label">Empleo formal (inicio Noboa nov-23: 35,9%)</span><span class="data-val red">32,1%</span></div>
+          <div class="data-row"><span class="data-label">Deuda pública total</span><span class="data-val red">$91,9B</span></div>
+          <div class="data-row"><span class="data-label">Desembolsos FMI en el gobierno de Noboa</span><span class="data-val">$3,7B</span></div>
+          <div class="data-row"><span class="data-label">Recorte inversión pública ene–abr 2026 vs 2025</span><span class="data-val red">−$143M</span></div>
+          <div class="data-row"><span class="data-label">Recorte en Educación</span><span class="data-val red">−$62M</span></div>
+          <div class="data-row"><span class="data-label">Recorte en Seguridad</span><span class="data-val red">−$20M</span></div>
+          <div class="data-row"><span class="data-label">Afirmaciones verificadas de Noboa (Lupa Media)</span><span class="data-val">86</span></div>
+          <div class="data-row"><span class="data-label">Afirmaciones falsas o imprecisas</span><span class="data-val red">54,6%</span></div>
+        </div>
+
+        <div class="alert gold">
+          <strong>Fuentes verificadas:</strong> INEC · Ministerio de Finanzas · FMI · Policía Nacional · Lupa Media (lupa.com.ec) · Consejo Ciudadano para la Seguridad Pública y la Justicia Penal · Contraloría General del Estado.
+        </div>
+      </section>
+
+      <!-- 2. PROGEN -->
+      <section class="section" id="progen">
+        <div class="section-header">
+          <div class="section-num">02</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Fiscalización · Corrupción</div>
+            <h2>Caso <em>Progen</em>: Blindaje Oficialista</h2>
+          </div>
+        </div>
+
+        <div class="alert">
+          <strong>6 junio 2026 —</strong> Seis asambleístas de ADN bloquearon con abstenciones el juicio político contra la exministra Inés Manzano en la Comisión de Fiscalización, impidiendo que prosperara el informe favorable al proceso.
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">⚡</span> Contexto del Caso</div>
+          <ul class="points">
+            <li>CELEC pagó <strong>$100M a Progen Industries</strong> por generadores eléctricos inoperativos y <strong>$40M a ATM</strong> por planta que no cumplió requisitos. Total: <strong>$168,9M en contratos fallidos</strong>.</li>
+            <li>El monto total bajo investigación supera los <strong>USD 149,1 millones</strong> en contratos eléctricos que <strong>no aportaron energía</strong> al país durante la crisis.</li>
+            <li>La Contraloría auditó los contratos. La bancada ADN ha bloqueado <strong>todos los intentos de juicio político</strong> en la Asamblea.</li>
+            <li>Un audio de julio 2025 reveló presunta coordinación entre Manzano y la asambleísta Diana Jácome para frenar el control parlamentario.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">🚫</span> Asambleístas que Blindaron a Manzano · 6 jun 2026</div>
+          <div class="names-grid">
+            <div class="name-chip">Ferdinan Álvarez<small>Presidente de mesa</small></div>
+            <div class="name-chip">Ana Belén Tapia<small>ADN</small></div>
+            <div class="name-chip">José Nángo<small>Aliado ADN</small></div>
+            <div class="name-chip">Fabiola Sanmartín<small>ADN</small></div>
+            <div class="name-chip">Luigi García<small>ADN</small></div>
+            <div class="name-chip">María Paula Villacreses<small>ADN</small></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">🗓️</span> Cronología del Blindaje</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">JULIO 2025</div>
+              <div class="tl-text">Audio revela coordinación Manzano-Jácome. La entonces ministra describe la <strong>"movida"</strong> para que Jácome tomara la competencia y los funcionarios fueran "escuetos".</div>
+            </div>
+            <div class="tl-item red">
+              <div class="tl-date">DICIEMBRE 2025</div>
+              <div class="tl-text">Comisión de Transparencia (presidida por Jácome) aprueba informe que <strong>exime a Manzano y al exministro Luque</strong>, trasladando culpa a funcionarios de rango medio.</div>
+            </div>
+            <div class="tl-item red">
+              <div class="tl-date">3 JUNIO 2026</div>
+              <div class="tl-text">Jácome rechaza participación. Califica el audio como <strong>"conversación de terceros"</strong> y señala que no forma parte de la Comisión de Fiscalización.</div>
+            </div>
+            <div class="tl-item red">
+              <div class="tl-date">6 JUNIO 2026</div>
+              <div class="tl-text"><strong>6 abstenciones de ADN</strong> bloquean el informe favorable al juicio político en la Comisión de Fiscalización. El proceso queda estancado.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert">
+          <strong>Patrón reiterado:</strong> El bloqueo opera en tres instancias — CAL, Pleno y Comisiones — para garantizar impunidad. La fiscalización fue declarada "concluida" por la presidencia de la Asamblea sin debatir el informe de minoría de la oposición.
+        </div>
+
+        <a class="source" href="https://www.radiopichincha.com/adn-consuma-blindaje-ines-manzano-seis-abstenciones-bloquean-juicio-politico-caso-progen-comision-de-fiscalizacion/" target="_blank" rel="noopener">↗ Radio Pichincha · 6 jun 2026</a>
+      </section>
+
+      <!-- 3. TRIPLE A -->
+      <section class="section" id="triple-a">
+        <div class="section-header">
+          <div class="section-num">03</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Judicial</div>
+            <h2>Caso <em>Triple A</em>: Defensa Cuestiona la Fiscalía</h2>
+          </div>
+        </div>
+
+        <div class="alert">
+          <strong>7 junio 2026 —</strong> Por segundo día consecutivo se retomó la audiencia de juicio contra Aquiles Álvarez (alcalde de Guayaquil) y otras 14 personas. La defensa acusa a la Fiscalía de haber procesado a una empresa equivocada.
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">⚖️</span> Puntos Clave</div>
+          <ul class="points">
+            <li>El abogado Ramiro García afirma que la Fiscalía acusó a <strong>COPEDESA S.A.</strong> usando facturas que pertenecerían a <strong>GASGROUP COPEDESA S.A.</strong>, entidad que no forma parte del proceso.</li>
+            <li>Según la defensa, el error evidencia inconsistencias en la investigación y <strong>pone en duda la solidez de la acusación</strong>.</li>
+            <li>García sostiene: "Nunca entendieron el caso, que ni siquiera sabían a quién estaban procesando, que actuaron con odio y negligencia".</li>
+            <li>La Fiscalía <strong>no ha emitido pronunciamiento público</strong> sobre los señalamientos de la defensa.</li>
+          </ul>
+        </div>
+
+        <a class="source" href="https://www.expreso.ec/justicia/defensa-de-aquiles-alvarez-acusa-a-fiscalia-de-procesar-empresa-equivocada-caso-triple-284797.html" target="_blank" rel="noopener">↗ Expreso · 6 jun 2026</a>
+      </section>
+
+      <!-- 4. SUPERMINISTERIOS -->
+      <section class="section" id="superministerios">
+        <div class="section-header">
+          <div class="section-num">04</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Ejecutivo · Reforma del Estado</div>
+            <h2><em>Superministerios</em>: Segunda Reducción del Gabinete</h2>
+          </div>
+        </div>
+
+        <div class="alert gold">
+          <strong>4 junio 2026 —</strong> El Gobierno anunció en cadena nacional la creación de 3 superministerios mediante la fusión de 7 carteras. Es la segunda reducción del gabinete en menos de un año (en julio 2025 se pasó de 20 a 14 ministerios; ahora de 14 a 10).
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="icon">💼</span> Des. Económico y Productivo</div>
+            <ul class="points">
+              <li>Economía y Finanzas</li>
+              <li>Agricultura y Ganadería</li>
+              <li>Producción, Comercio Exterior, Inversiones y Pesca</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">🏗️</span> Infraestructura y Tecnología</div>
+            <ul class="points">
+              <li>Transporte y Obras Públicas</li>
+              <li>Telecomunicaciones</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">👥</span> Trabajo y Des. Humano</div>
+            <ul class="points">
+              <li>Ministerio de Trabajo</li>
+              <li>Inclusión Económica y Social (MIES)</li>
+              <li>Pueblos y Nacionalidades</li>
+              <li>Unidad de Registro Social</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">⚠️</span> Contexto Crítico</div>
+            <ul class="points">
+              <li>La reducción del Estado desde 2017 (supresión del Min. de Justicia en 2018) contribuyó a la <strong>pérdida de control del sistema penitenciario</strong>.</li>
+              <li>Los centros carcelarios fueron capturados por el crimen organizado (Los Choneros), detonando la crisis de violencia.</li>
+              <li>Reducir ministerios sin políticas robustas <strong>reproduce el error histórico</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="blockquote">
+          <p>La reducción del Estado inició en 2017–2018 con la supresión del Ministerio de Justicia. Para 2021, los centros penitenciarios estaban en manos del crimen organizado. Reducir el aparato estatal sin reformar inteligencia, rehabilitación social e inversión social <em>es repetir el mismo error</em>.</p>
+          <cite>— Análisis Despacho González Alvear · basado en fuentes: Primicias, CIDH, UNODC</cite>
+        </div>
+
+        <a class="source" href="https://www.primicias.ec/" target="_blank" rel="noopener">↗ Primicias · 4 jun 2026</a>
+      </section>
+
+      <!-- 5. SEGURIDAD -->
+      <section class="section" id="seguridad">
+        <div class="section-header">
+          <div class="section-num">05</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Seguridad Pública</div>
+            <h2>Crisis de <em>Seguridad</em>: El País más Violento de su Historia</h2>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">🔴</span> Datos Críticos 2025</div>
+          <div class="data-row"><span class="data-label">Homicidios 2025</span><span class="data-val red">9.281</span></div>
+          <div class="data-row"><span class="data-label">Multiplicación vs mínimo histórico (2016: 959)</span><span class="data-val red">×9,7</span></div>
+          <div class="data-row"><span class="data-label">Ciudades entre las 50 más violentas del mundo</span><span class="data-val red">6</span></div>
+          <div class="data-row"><span class="data-label">Posición de Babahoyo (tasa: 166/100k hab.)</span><span class="data-val red">#2 mundial</span></div>
+          <div class="data-row"><span class="data-label">Víctimas sin antecedentes penales en 2025</span><span class="data-val red">81%</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">📉</span> Raíces Estructurales · Cronología</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">2016</div>
+              <div class="tl-text">Mínimo histórico de homicidios: <strong>959 en todo el año</strong>.</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2017–2018</div>
+              <div class="tl-text">Gobierno reduce el Estado: suprime Ministerio de Justicia, Ministerios coordinadores de seguridad y servicios de inteligencia. <strong>Control penitenciario se debilita.</strong></div>
+            </div>
+            <div class="tl-item red">
+              <div class="tl-date">2020–2021</div>
+              <div class="tl-text">Muerte de "Rasquiña" (jefe Los Choneros). Guerra de sucesión. Cárceles capturadas por el crimen organizado. Primera oleada de masacres penitenciarias.</div>
+            </div>
+            <div class="tl-item red">
+              <div class="tl-date">2021–2023</div>
+              <div class="tl-text">Fragmentación territorial, extorsiones masivas, sicariato, cambios en consumo de drogas en EE.UU. (fentanilo); la cocaína sobrante se monetiza internamente.</div>
+            </div>
+            <div class="tl-item red">
+              <div class="tl-date">2025</div>
+              <div class="tl-text"><strong>9.281 homicidios</strong>. 6 ciudades entre las 50 más violentas del mundo. Babahoyo, segunda ciudad más violenta del planeta.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert">
+          <strong>Paradoja de los toques de queda:</strong> El 90% de los asesinatos durante toques de queda ocurrieron de día. El crimen organizado se adaptó. El Estado no.
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">🔮</span> Reformas Necesarias</div>
+          <ul class="points">
+            <li>Reforma Ley de Extinción de Dominio: aplicación <strong>sin necesidad de sentencia ejecutoriada</strong>.</li>
+            <li>Reestructurar instituciones de inteligencia y rehabilitación social.</li>
+            <li>Inversión social en educación y estratos vulnerables.</li>
+            <li>Detección e incautación de flujos económicos ilegales (estimado: <strong>$3.500M lavados en 2021</strong>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. NARCO BANANO -->
+      <section class="section" id="narco-banano">
+        <div class="section-header">
+          <div class="section-num">06</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Narcotráfico · Comercio</div>
+            <h2><em>Narco-Banano</em>: La Ruta del Camuflaje Perfecto</h2>
+          </div>
+        </div>
+
+        <div class="alert">
+          <strong>Puerto de Guayaquil</strong> consolidado como punto de partida clave de las mayores redes de tráfico internacional de cocaína. Documentos de la Audiencia Nacional de España revelan la estructura criminal.
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">🍌</span> Hechos Documentados</div>
+          <ul class="points">
+            <li>Redes criminales crean <strong>empresas exportadoras en Ecuador</strong> e importadoras en España para transitar cocaína de alta pureza en contenedores de banano.</li>
+            <li><strong>20 abr 2020:</strong> Puerto de Bilbao — 1.193 kg de cocaína en 33 bolsas camufladas entre cajas de plátano.</li>
+            <li><strong>27 sep 2021:</strong> Puerto de Algeciras — 1.152 kg en cargamento desde Ecuador.</li>
+            <li><strong>Oct 2024:</strong> Puerto de Algeciras — incautación récord de <strong>13 toneladas de cocaína</strong> proveniente de Ecuador.</li>
+            <li>Tras el récord, las mafias <strong>diversificaron rutas y métodos</strong>, según el último informe de la JIFE.</li>
+          </ul>
+        </div>
+
+        <div class="alert blue">
+          <strong>Conexión con corrupción:</strong> Un documento de la Fiscalía de Croacia registra conversaciones en Sky ECC donde narcotraficantes se jactan de tener derechos exclusivos para embarcar cocaína en contenedores de Noboa Trading.
+        </div>
+
+        <a class="source" href="https://www.primicias.ec/seguridad/camuflaje-perfecto-asi-banano-ecuatoriano-usado-ocultar-toneladas-cocaina-rumbo-espana-121269/" target="_blank" rel="noopener">↗ Primicias · 26 abr 2026</a>
+      </section>
+
+      <!-- 7. BONOS ELECTORALES -->
+      <section class="section" id="bonos">
+        <div class="section-header">
+          <div class="section-num">07</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Política Distributiva · Análisis Electoral</div>
+            <h2><em>Bonos Electorales</em>: ¿Compraron el Balotaje?</h2>
+          </div>
+        </div>
+
+        <div class="alert gold">
+          <strong>Investigación académica:</strong> Juan Pablo Jaramillo-Ramón analiza con 1.200 encuestados el efecto de los bonos distribuidos entre las dos rondas de 2025 sobre la reelección de Noboa.
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">🗳️</span> El Enigma: Crisis Doble, Reelección Igual</div>
+          <ul class="points">
+            <li>El <strong>69,8%</strong> de los encuestados evaluó la situación nacional como "mala" o "muy mala".</li>
+            <li>Con crisis de seguridad e impagones masivos, la teoría predecía derrota. Noboa ganó con <strong>56,6%</strong> de votos válidos.</li>
+            <li>Entre rondas, el gobierno emitió los <strong>Decretos Ejecutivos 578, 583 y 587</strong>, desembolsando bonos a vulnerables, policías y militares por un total de <strong>USD 518 millones</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="icon">📐</span> Estimación Ingenua</div>
+            <div class="data-row"><span class="data-label">AME (brecha bruta)</span><span class="data-val red">0,302</span></div>
+            <div class="data-row"><span class="data-label">30 pp de diferencia entre creyentes y no creyentes</span><span class="data-val red">Inflado</span></div>
+            <div class="bar-wrap">
+              <div class="bar-label"><span>AME ingenuo</span><span>30,2%</span></div>
+              <div class="bar-track"><div class="bar-fill red" style="width:100%"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">🔬</span> Estimación Residualizada</div>
+            <div class="data-row"><span class="data-label">AME (tras parcializar predisposiciones)</span><span class="data-val blue">0,114</span></div>
+            <div class="data-row"><span class="data-label">2/3 era racionalización partidista</span><span class="data-val">~11 pp real</span></div>
+            <div class="bar-wrap">
+              <div class="bar-label"><span>AME residual</span><span>11,4%</span></div>
+              <div class="bar-track"><div class="bar-fill blue" style="width:38%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">👥</span> Los "Creyentes Inesperados": El Grupo Determinante</div>
+          <ul class="points">
+            <li><strong>151 encuestados</strong> no votaron por Noboa en primera vuelta pero creían que el gobierno entregaría los bonos.</li>
+            <li>De ese grupo, el <strong>42,4%</strong> lo votó en el balotaje (vs 3,2% de los no creyentes con igual perfil de primera vuelta).</li>
+            <li>Sin esos votos, Noboa cae del <strong>47,3% al 42,0%</strong> en votos brutos — debajo de González.</li>
+            <li>El efecto sobrevive <strong>6 pruebas de robustez</strong> y 200 permutaciones placebo: ninguna replica el coeficiente observado.</li>
+          </ul>
+        </div>
+
+        <div class="blockquote">
+          <p>"El problema no es que los ecuatorianos no vieran la crisis. La veían y votaron igual. Eso no se explica solo con miedo a la oposición."</p>
+          <cite>— Juan Pablo Jaramillo-Ramón · Policy Brief, junio 2026</cite>
+        </div>
+
+        <div class="data-row"><span class="data-label">β residualizado (p &lt; 0,001)</span><span class="data-val blue">0,678</span></div>
+        <div class="data-row"><span class="data-label">Prueba placebo (ninguna de 200 permutaciones supera el observado)</span><span class="data-val green">✓ Robusto</span></div>
+        <div class="data-row"><span class="data-label">Votos brutos de Noboa sin creyentes inesperados</span><span class="data-val red">42,0%</span></div>
+
+        <a class="source" href="https://jpjaramillo25.github.io/blog/posts/noboabonos.html" target="_blank" rel="noopener">↗ Jaramillo-Ramón · Policy Brief junio 2026</a>
+      </section>
+
+      <!-- 8. PERÚ -->
+      <section class="section" id="peru">
+        <div class="section-header">
+          <div class="section-num">08</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Regional · Elecciones Perú</div>
+            <h2>Perú: Balotaje <em>Fujimori</em> vs. Sánchez</h2>
+          </div>
+        </div>
+
+        <div class="alert blue">
+          <strong>7 junio 2026 —</strong> Perú celebra segunda vuelta entre Keiko Fujimori (Fuerza Popular) y Roberto Sánchez. El expresidente ecuatoriano Jamil Mahuad —responsable del feriado bancario de 2000 que confiscó ahorros de los ecuatorianos— publicó una columna de apoyo a Fujimori.
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">🌎</span> Claves para el Análisis</div>
+          <ul class="points">
+            <li>Keiko Fujimori ganó la primera vuelta el <strong>12 de abril 2026</strong> con mayoría relativa clara.</li>
+            <li>Su padre Alberto Fujimori —cuyo gobierno terminó en escándalo de corrupción— fue elogiado en la columna de Mahuad como modelo de orden y seguridad.</li>
+            <li>Mario Vargas Llosa advirtió en años previos sobre los riesgos autoritarios del fujimorismo. La candidata enfrentó <strong>490 días de prisión preventiva</strong> por causas de corrupción.</li>
+            <li>El apoyo de Mahuad (responsable de la dolarización forzada y el feriado bancario) a Fujimori ilustra la <strong>alineación de derechas latinoamericanas</strong>, similar al respaldo de Noboa a Espriella en Colombia.</li>
+            <li>Roberto Sánchez representa la alternativa de centroizquierda en una elección polarizada entre orden-autoritario vs. cambio democrático.</li>
+          </ul>
+        </div>
+
+        <div class="alert">
+          <strong>Contexto Ecuador-Perú:</strong> El expresidente que decretó el feriado bancario — congelando ahorros de miles de ecuatorianos — apoya a la candidata cuyo padre fue condenado por crímenes de lesa humanidad y corrupción. La alineación de la derecha regional sigue un patrón: Noboa-Espriella, Mahuad-Fujimori.
+        </div>
+      </section>
+
+      <!-- 9. CORRUPCIÓN -->
+      <section class="section" id="corrupcion">
+        <div class="section-header">
+          <div class="section-num">09</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Transparencia · Rendición de Cuentas</div>
+            <h2>Mapa de <em>Corrupción</em>: Gobierno Noboa</h2>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="icon">📋</span> Casos Documentados con Fuentes Verificables</div>
+          <div class="data-row"><span class="data-label">Progen & ATM — generadores inoperativos</span><span class="data-val red">$168,9M</span></div>
+          <div class="data-row"><span class="data-label">Deuda bananera Noboa: condonación inconstitucional</span><span class="data-val red">$98M</span></div>
+          <div class="data-row"><span class="data-label">Salud: partida fantasma de equipos no comprados</span><span class="data-val red">$2.100M</span></div>
+          <div class="data-row"><span class="data-label">GALAMEDIOS: compra de medios sin origen claro</span><span class="data-val red">$2,6M</span></div>
+          <div class="data-row"><span class="data-label">HealthBird: app de salud con 86 citas agendadas</span><span class="data-val red">$111K</span></div>
+          <div class="data-row"><span class="data-label">BLASTI S.A.: cocaína + vicepresidenta de la Asamblea</span><span class="data-val red">2.300 kg</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="font-size:14px;"><span class="icon">🏦</span> El Ordeño · Desayunos Escolares</div>
+            <p style="font-size:13px;color:#c8c4be;line-height:1.5;">Contratos adjudicados a Corpabe S.A. (vinculada a El Ordeño). María Isabel Noboa Pontón, tía del presidente, figura como accionista. Se usó ESPE Innovativa EP como intermediaria.</p>
+          </div>
+          <div class="card">
+            <div class="card-title" style="font-size:14px;"><span class="icon">🚗</span> Porsche Cayenne · Caso Archivado</div>
+            <p style="font-size:13px;color:#c8c4be;line-height:1.5;">Vehículo de Industrial Molinera C.A. (empresa familiar Noboa) llegó al lugar de un atentado en La Bahía. Fiscal archivó el caso sin investigar. El Asambleísta González Alvear presentó denuncia formal.</p>
+          </div>
+        </div>
+
+        <div class="alert gold">
+          <strong>Nota editorial:</strong> Se presentan los casos más emblemáticos y representativos. Todos cuentan con fuentes verificables: contraloría, fiscalía, medios de investigación y documentos oficiales. La documentación disponible registra un número significativamente mayor de irregularidades.
+        </div>
+      </section>
+
+      <!-- 10. BALANCE -->
+      <section class="section" id="balance">
+        <div class="section-header">
+          <div class="section-num">10</div>
+          <div class="section-title-wrap">
+            <div class="section-tag">Conclusiones</div>
+            <h2>Balance <em>Final</em></h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="icon">🔴</span> Seguridad</div>
+            <ul class="points">
+              <li>9,7× más homicidios vs 2016. Récord histórico en 2025.</li>
+              <li>6 ciudades entre las 50 más violentas del mundo.</li>
+              <li>Las víctimas son ciudadanos sin antecedentes (81%) — no lo que Noboa afirmó.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">📉</span> Economía y Empleo</div>
+            <ul class="points">
+              <li>Empleo formal retrocedió 3,8 pp. Informal supera 56%.</li>
+              <li>$143M menos en inversión. $91,9B de deuda pública.</li>
+              <li>El ajuste fiscal golpea primero a Educación (−$62M) y Salud (−$13M).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">🏛️</span> Institucionalidad</div>
+            <ul class="points">
+              <li>+10 casos de corrupción documentados.</li>
+              <li>54,6% de afirmaciones falsas o imprecisas.</li>
+              <li>Impunidad judicial en casos con vínculos oficialistas.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="icon">🗳️</span> Democracia</div>
+            <ul class="points">
+              <li>Bonos de USD 518M usados entre rondas habrían aportado ~5 pp al resultado.</li>
+              <li>ADN blinda a implicados en corrupción desde la Asamblea.</li>
+              <li>La reducción del Estado sin reformas estructurales reproduce la crisis.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SHARE -->
+        <div class="share-section">
+          <h3>Compartir este Informe</h3>
+          <p>La ciudadanía merece conocer los datos. Comparte este análisis.</p>
+          <div class="share-btns">
+            <a class="btn-share-wa" href="https://wa.me/?text=🇪🇨%20Informe%20Coyuntura%20Ecuador%20-%207%20jun%202026.%20Caso%20Progen%2C%20Superministerios%2C%20Narco-Banano%2C%20Bonos%20Electorales%20y%20m%C3%A1s.%20Despacho%20Asamble%C3%ADsta%20Juan%20Andr%C3%A9s%20Gonz%C3%A1lez%20Alvear.%20https://asjuanandresgonzalez.github.io/" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.532 5.855L0 24l6.335-1.524A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.83 9.83 0 01-5.028-1.38l-.36-.214-3.748.902.936-3.642-.234-.375A9.818 9.818 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+              Compartir por WhatsApp
+            </a>
+            <button class="btn-share-pdf" onclick="window.print()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Exportar PDF
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div><!-- /content -->
+  </main>
+</div><!-- /layout -->
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-credits">
+      <strong>Despacho Asambleísta Juan Andrés González Alvear</strong><br/>
+      Asamblea Nacional del Ecuador · Ecuador 2025–2029<br/>
+      Informe de rendición de cuentas ciudadana · Datos provenientes de fuentes verificables
+    </div>
+    <div class="footer-date">Actualización: 7 junio 2026</div>
+  </div>
+</footer>
+
+<script>
+  // Hamburger menu
+  const ham = document.getElementById('hamburger');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  function toggleSidebar() {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  }
+  ham.addEventListener('click', toggleSidebar);
+  overlay.addEventListener('click', toggleSidebar);
+
+  // Close sidebar on nav click (mobile)
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (window.innerWidth <= 900) toggleSidebar();
+    });
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+
+  function onScroll() {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top < 120) current = sec.id;
+    });
+    navItems.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+</body>
+</html>
